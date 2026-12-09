@@ -557,6 +557,13 @@ path[fill="#ffdda1"] {
   height: 100%;
   overflow: hidden;
 
+  @media (max-width: 767px) {
+    /* 手机上邮箱面板是 fixed 定位：从视口顶部开始，底部留出底部导航的高度，
+       否则面板会伸到视口外面，最后一张卡片被底部导航盖住，滑不到也点不到 */
+    top: 0;
+    height: calc(100% - 96px - env(safe-area-inset-bottom, 0px));
+  }
+
   .head-opt {
     display: flex;
     align-items: center;
@@ -587,7 +594,8 @@ path[fill="#ffdda1"] {
     height: calc(100% - 38px);
     overflow: auto;
     @media (max-width: 767px) {
-      height: calc(100% - 98px);
+      /* 面板本身已在底部留出导航高度，这里只需扣掉顶部 38px 的操作栏 */
+      height: calc(100% - 38px);
     }
 
     .empty {
