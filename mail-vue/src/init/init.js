@@ -34,6 +34,8 @@ export async function init() {
         const [s, user] = await Promise.all([websiteConfig(), userPromise]);
         setting = s;
         settingStore.settings = setting;
+        // 域名列表来自 Worker 的 domain 变量；每次发版会按仓库 DOMAIN 变量重写，
+        // 在 Cloudflare 后台手动改 domain 只能管一时，下次发版还会被覆盖，改域名要改仓库变量。
         settingStore.domainList = setting.domainList;
         document.title = setting.title;
 
