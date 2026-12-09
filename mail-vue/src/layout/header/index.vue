@@ -301,8 +301,10 @@ onBeforeUnmount(() => {
 .detail-dropdown {
   color: var(--el-text-color-primary) !important;
   /* 菜单面板必须是不透明底：之前它只设了文字颜色，弹层又被困在顶栏的毛玻璃层里，
-     邮件列表会盖到它上面，看着像透明的。背景、边框、阴影都显式给上。 */
-  background: var(--el-bg-color-overlay) !important;
+     邮件列表会盖到它上面，看着像透明的。背景、边框、阴影都显式给上。
+     注意：不要用 --el-bg-color-overlay，那个是 85% 半透明白，底下的字还会透出来；
+     --el-bg-color 是实色（亮色 #ffffff、暗色 #141414），跟随主题。 */
+  background: var(--el-bg-color) !important;
   border: 1px solid var(--el-border-color-light) !important;
   border-radius: 12px !important;
   box-shadow: var(--el-box-shadow-light) !important;
