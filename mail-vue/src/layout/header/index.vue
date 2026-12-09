@@ -33,7 +33,6 @@
       <el-dropdown
         ref="userDropdownRef"
         trigger="click"
-        :teleported="false"
         popper-class="detail-dropdown"
         @visible-change="userCardVisible = $event"
       >
@@ -301,6 +300,12 @@ onBeforeUnmount(() => {
 <style>
 .detail-dropdown {
   color: var(--el-text-color-primary) !important;
+  /* 菜单面板必须是不透明底：之前它只设了文字颜色，弹层又被困在顶栏的毛玻璃层里，
+     邮件列表会盖到它上面，看着像透明的。背景、边框、阴影都显式给上。 */
+  background: var(--el-bg-color-overlay) !important;
+  border: 1px solid var(--el-border-color-light) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--el-box-shadow-light) !important;
 }
 </style>
 <style lang="scss" scoped>
