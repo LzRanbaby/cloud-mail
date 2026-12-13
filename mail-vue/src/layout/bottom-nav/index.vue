@@ -90,9 +90,13 @@ function updateCapsule() {
   }
   const btn = itemRefs.value[activeIndex];
   if (!btn) return;
+  const navW = navRef.value.offsetWidth;
+  const capW = btn.offsetWidth * 1.9;
+  const center = btn.offsetLeft + btn.offsetWidth / 2;
+  const left = Math.max(4, Math.min(navW - capW - 4, center - capW / 2));
   capsuleStyle.value = {
-    left: `${btn.offsetLeft + 5}px`,
-    width: `${btn.offsetWidth - 10}px`,
+    left: `${left}px`,
+    width: `${capW}px`,
     opacity: 1,
   };
 }
@@ -113,8 +117,8 @@ function dragMoveTo(clientX) {
   const rect = nav.getBoundingClientRect();
   const x = clientX - rect.left;
   const tabW = rect.width / 5;
-  const capW = tabW - 10;
-  const left = Math.max(5, Math.min(rect.width - capW - 5, x - capW / 2));
+  const capW = tabW * 1.9;
+  const left = Math.max(4, Math.min(rect.width - capW - 4, x - capW / 2));
   capsuleStyle.value = { left: `${left}px`, width: `${capW}px`, opacity: 1 };
   const idx = tabIndexFromX(x);
   dragTitle.value = t(navItems[idx].label);

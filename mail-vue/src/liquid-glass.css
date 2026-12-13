@@ -147,21 +147,21 @@ body::after {
 .bottom-nav {
   width: calc(100% - 24px) !important;
   max-width: 560px !important;
-  height: 64px !important;
+  height: 58px !important;
   border-radius: 999px !important;
-  background: rgba(255,255,255,0.16) !important;
+  background: rgba(210,212,218,0.42) !important;
   -webkit-backdrop-filter: blur(6px) saturate(1.25) brightness(1.05);
   backdrop-filter: blur(6px) saturate(1.25) brightness(1.05);
-  border: 1px solid rgba(255,255,255,0.6) !important;
+  border: 1.5px solid rgba(255,255,255,0.95) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.4), 0 16px 38px rgba(0,0,0,.13) !important;
   overflow: visible !important;
 }
 .bottom-nav.dragging { background: rgba(255,255,255,0.24) !important; }
 .nav-capsule {
-  top: 4px !important;
-  height: calc(100% - 8px) !important;
+  top: -4px !important;
+  height: calc(100% + 8px) !important;
   border-radius: 999px !important;
-  background: rgba(255,255,255,0.26) !important;
+  background: rgba(255,255,255,0.34) !important;
   -webkit-backdrop-filter: blur(4px) saturate(1.3) brightness(1.06);
   backdrop-filter: blur(4px) saturate(1.3) brightness(1.06);
   border: 1.5px solid rgba(255,255,255,0.85) !important;
@@ -180,6 +180,7 @@ body::after {
 }
 .nav-item { color: #3a3a40 !important; }
 .nav-item.active { color: #0a6cff !important; }
+.nav-item.active .nav-label { color: #1d1d1f !important; font-weight: 700 !important; }
 
 /* ---------- mail list rows ---------- */
 .email-row {
