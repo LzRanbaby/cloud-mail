@@ -3,6 +3,7 @@ import App from './App.vue';
 import router from './router';
 import './style.css';
 import './liquid-glass.css';
+import { initLiquidGlass } from './liquid-glass.js';
 import { init } from '@/init/init.js';
 import { createPinia } from 'pinia';
 import piniaPersistedState from 'pinia-plugin-persistedstate';
@@ -17,3 +18,4 @@ app.use(router).use(i18n).directive('perm',perm)
 app.config.devtools = true;
 
 app.mount('#app');
+initLiquidGlass();
