@@ -158,8 +158,8 @@ body::after {
 }
 .bottom-nav.dragging { background: rgba(255,255,255,0.24) !important; }
 .nav-capsule {
-  top: -8px !important;
-  height: calc(100% + 16px) !important;
+  top: 4px !important;
+  height: calc(100% - 8px) !important;
   border-radius: 999px !important;
   background: rgba(255,255,255,0.26) !important;
   -webkit-backdrop-filter: blur(4px) saturate(1.3) brightness(1.06);
