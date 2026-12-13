@@ -7,7 +7,7 @@ const TARGETS = [
   { sel: '.el-header', scale: 40, blur: 8, dispersion: true },
   { sel: '.el-aside', scale: 26, blur: 6, dispersion: false },
   { sel: '.bottom-nav', scale: 64, blur: 3, dispersion: true },
-  { sel: '.nav-capsule', scale: 72, blur: 2, dispersion: true },
+  { sel: '.nav-capsule', scale: 36, blur: 2, dispersion: true },
   { sel: '.el-dialog', scale: 26, blur: 6, dispersion: false },
   { sel: '#login-box .container', scale: 30, blur: 6, dispersion: true },
 ];
