@@ -59,7 +59,6 @@ let suppressClick = false;
 const navItems = [
   { name: "email", label: "inbox", icon: "solar:inbox-line-duotone", perm: null, mailbox: "inbox" },
   { name: "send", label: "sent", icon: "solar:plain-2-line-duotone", perm: "email:send", mailbox: "sent" },
-  { name: "draft", label: "drafts", icon: "solar:document-line-duotone", perm: "email:send", mailbox: "draft" },
   { name: "star", label: "starred", icon: "solar:star-line-duotone", perm: null, mailbox: "starred" },
   { name: "setting", label: "settings", icon: "solar:settings-line-duotone", perm: null, mailbox: null },
 ];
@@ -107,8 +106,9 @@ function updateCapsule() {
 function tabIndexFromX(x) {
   const nav = navRef.value;
   if (!nav) return 0;
-  const tabW = nav.getBoundingClientRect().width / 5;
-  return Math.max(0, Math.min(4, Math.floor(x / tabW)));
+  const count = navItems.filter((i) => !i.perm || hasPerm(i.perm)).length;
+  const tabW = nav.getBoundingClientRect().width / count;
+  return Math.max(0, Math.min(count - 1, Math.floor(x / tabW)));
 }
 
 function dragMoveTo(clientX) {
@@ -116,7 +116,7 @@ function dragMoveTo(clientX) {
   if (!nav) return;
   const rect = nav.getBoundingClientRect();
   const x = clientX - rect.left;
-  const tabW = rect.width / 5;
+  const tabW = rect.width / navItems.filter((i) => !i.perm || hasPerm(i.perm)).length;
   const capW = tabW * 1.9;
   const left = Math.max(10, Math.min(rect.width - capW - 10, x - capW / 2));
   capsuleStyle.value = { left: `${left}px`, width: `${capW}px`, opacity: 1 };
