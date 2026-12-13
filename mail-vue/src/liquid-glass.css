@@ -161,7 +161,8 @@ body::after {
   top: -4px !important;
   height: calc(100% + 8px) !important;
   border-radius: 999px !important;
-  background: rgba(255,255,255,0.34) !important;
+  background: rgba(255,255,255,0.42) !important;
+  transition: left .48s cubic-bezier(.34,1.25,.4,1), width .48s cubic-bezier(.34,1.25,.4,1), opacity .2s !important;
   -webkit-backdrop-filter: blur(4px) saturate(1.3) brightness(1.06);
   backdrop-filter: blur(4px) saturate(1.3) brightness(1.06);
   border: 1.5px solid rgba(255,255,255,0.85) !important;
