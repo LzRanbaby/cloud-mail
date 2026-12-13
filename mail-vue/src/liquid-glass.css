@@ -143,18 +143,31 @@ body::after {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 6px 18px rgba(0,0,0,.08) !important;
 }
 
-/* ---------- bottom nav ---------- */
+/* ---------- bottom nav: long translucent glass strip ---------- */
 .bottom-nav {
-  background: rgba(255,255,255,0.30) !important;
-  -webkit-backdrop-filter: blur(8px) saturate(1.2) brightness(1.04);
-  backdrop-filter: blur(8px) saturate(1.2) brightness(1.04);
-  border: 1px solid rgba(255,255,255,0.65) !important;
-  box-shadow: var(--glass-shadow) !important;
+  width: calc(100% - 24px) !important;
+  max-width: 560px !important;
+  height: 60px !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,0.14) !important;
+  -webkit-backdrop-filter: blur(4px) saturate(1.25) brightness(1.05);
+  backdrop-filter: blur(4px) saturate(1.25) brightness(1.05);
+  border: 1px solid rgba(255,255,255,0.55) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.35), 0 14px 34px rgba(0,0,0,.12) !important;
 }
+.bottom-nav.dragging { background: rgba(255,255,255,0.22) !important; }
 .nav-capsule {
-  background: rgba(255,255,255,0.58) !important;
-  border: 1px solid rgba(255,255,255,0.8) !important;
+  top: 6px !important;
+  height: calc(100% - 12px) !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,0.38) !important;
+  -webkit-backdrop-filter: blur(6px) saturate(1.3);
+  backdrop-filter: blur(6px) saturate(1.3);
+  border: 1px solid rgba(255,255,255,0.7) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 6px 18px rgba(0,0,0,.10) !important;
 }
+.nav-item { color: #3a3a40 !important; }
+.nav-item.active { color: #1d1d1f !important; }
 
 /* ---------- mail list rows ---------- */
 .email-row {
