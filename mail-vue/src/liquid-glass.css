@@ -182,6 +182,8 @@ body::after {
 .nav-item { color: #3a3a40 !important; }
 .nav-item.active { color: #0a6cff !important; }
 .nav-item.active .nav-label { color: #1d1d1f !important; font-weight: 700 !important; }
+.nav-content { transition: transform .48s cubic-bezier(.34,1.25,.4,1) !important; }
+.nav-item.active .nav-content { transform: translateX(var(--shift, 0px)) !important; }
 
 /* ---------- mail list rows ---------- */
 .email-row {

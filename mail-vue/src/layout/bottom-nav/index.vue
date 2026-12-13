@@ -98,6 +98,8 @@ function updateCapsule() {
     width: `${capW}px`,
     opacity: 1,
   };
+  const shift = left + capW / 2 - center;
+  itemRefs.value.forEach((b, i) => b?.style.setProperty("--shift", i === activeIndex ? `${shift}px` : "0px"));
 }
 
 // Touch-and-slide: press the bar and drag, no long-press needed. The
