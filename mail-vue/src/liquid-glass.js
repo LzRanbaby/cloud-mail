@@ -7,10 +7,11 @@ const TARGETS = [
   { sel: '.el-header', scale: 40, blur: 8, dispersion: true },
   { sel: '.el-aside', scale: 26, blur: 6, dispersion: false },
   { sel: '.bottom-nav', scale: 64, blur: 3, dispersion: true },
+  { sel: '.nav-capsule', scale: 72, blur: 2, dispersion: true },
   { sel: '.el-dialog', scale: 26, blur: 6, dispersion: false },
   { sel: '#login-box .container', scale: 30, blur: 6, dispersion: true },
 ];
-const MAX_ACTIVE = 6;
+const MAX_ACTIVE = 8;
 
 export function initLiquidGlass() {
   if (!CSS.supports('backdrop-filter', 'url(#x)')) return;
@@ -122,8 +123,14 @@ export function initLiquidGlass() {
     for (const [el, e] of entries) {
       if (!el.isConnected) { e.filter.remove(); entries.delete(el); }
     }
-    found.slice(0, MAX_ACTIVE).forEach(([el, cfg]) => activate(el, cfg));
+    found.slice(0, MAX_ACTIVE).forEach(([el, cfg]) => { activate(el, cfg); ro.observe(el); });
   }
+
+  let resizeTimer = null;
+  const ro = new ResizeObserver(() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(queueScan, 180);
+  });
 
   let queued = false;
   const queueScan = () => {
@@ -136,11 +143,6 @@ export function initLiquidGlass() {
   new MutationObserver(queueScan).observe(document.body, { childList: true, subtree: true });
 
   // size changes regenerate the map (debounced); scrolling never does
-  let resizeTimer = null;
-  const ro = new ResizeObserver(() => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(queueScan, 180);
-  });
   ro.observe(document.documentElement);
 
   scan();

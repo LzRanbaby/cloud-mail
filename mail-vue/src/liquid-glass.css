@@ -143,31 +143,43 @@ body::after {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 6px 18px rgba(0,0,0,.08) !important;
 }
 
-/* ---------- bottom nav: long translucent glass strip ---------- */
+/* ---------- bottom nav: iOS liquid-glass tab bar ---------- */
 .bottom-nav {
   width: calc(100% - 24px) !important;
   max-width: 560px !important;
-  height: 60px !important;
+  height: 64px !important;
   border-radius: 999px !important;
-  background: rgba(255,255,255,0.14) !important;
-  -webkit-backdrop-filter: blur(4px) saturate(1.25) brightness(1.05);
-  backdrop-filter: blur(4px) saturate(1.25) brightness(1.05);
-  border: 1px solid rgba(255,255,255,0.55) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.35), 0 14px 34px rgba(0,0,0,.12) !important;
+  background: rgba(255,255,255,0.16) !important;
+  -webkit-backdrop-filter: blur(6px) saturate(1.25) brightness(1.05);
+  backdrop-filter: blur(6px) saturate(1.25) brightness(1.05);
+  border: 1px solid rgba(255,255,255,0.6) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.4), 0 16px 38px rgba(0,0,0,.13) !important;
+  overflow: visible !important;
 }
-.bottom-nav.dragging { background: rgba(255,255,255,0.22) !important; }
+.bottom-nav.dragging { background: rgba(255,255,255,0.24) !important; }
 .nav-capsule {
-  top: 6px !important;
-  height: calc(100% - 12px) !important;
+  top: -8px !important;
+  height: calc(100% + 16px) !important;
   border-radius: 999px !important;
-  background: rgba(255,255,255,0.38) !important;
-  -webkit-backdrop-filter: blur(6px) saturate(1.3);
-  backdrop-filter: blur(6px) saturate(1.3);
-  border: 1px solid rgba(255,255,255,0.7) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 6px 18px rgba(0,0,0,.10) !important;
+  background: rgba(255,255,255,0.26) !important;
+  -webkit-backdrop-filter: blur(4px) saturate(1.3) brightness(1.06);
+  backdrop-filter: blur(4px) saturate(1.3) brightness(1.06);
+  border: 1.5px solid rgba(255,255,255,0.85) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,1), inset 0 -8px 16px rgba(255,255,255,.35), 0 12px 30px rgba(0,0,0,.14) !important;
+}
+.nav-content {
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 2px !important;
+}
+.nav-icon svg { width: 24px !important; height: 24px !important; }
+.nav-label {
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  font-weight: 550 !important;
 }
 .nav-item { color: #3a3a40 !important; }
-.nav-item.active { color: #1d1d1f !important; }
+.nav-item.active { color: #0a6cff !important; }
 
 /* ---------- mail list rows ---------- */
 .email-row {
